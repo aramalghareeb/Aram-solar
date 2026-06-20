@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة المنظومة الشمسية الذكية</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #f57c00;
+            --background-color: #f4f6f9;
+            --card-background: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-background);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1b5e20);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 25px 20px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-right: 4px solid var(--secondary-color);
+            padding-right: 8px;
+        }
+
+        .appliances-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .appliance-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .appliance-card.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(46, 125, 50, 0.05);
+        }
+
+        .appliance-card input {
+            display: none;
+        }
+
+        .appliance-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .appliance-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 12px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-calculate:hover {
+            background-color: #e65100;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 14px;
+        }
+
+        .result-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .highlight-box {
+            background-color: rgba(245, 124, 0, 0.08);
+            border-right: 4px solid var(--secondary-color);
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #666;
+            background-color: #f1f1f1;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>مركز آرام للطاقة البديلة</h1>
+        <p>اكتشف المنظومة الشمسية الأنسب لاحتياجاتك وميزانيتك</p>
+    </header>
+
+    <div class="content">
+        <div class="section-title">1. اختر الأجهزة الأساسية لديك:</div>
+        <div class="appliances-grid">
+            <div class="appliance-card" onclick="toggleAppliance(this)">
+                <div class="appliance-icon">💡</div>
+                <div class="appliance-name">إنارة وشاشات</div>
+                <input type="checkbox" value="lighting" data-load="200">
+            </div>
+            <div class="appliance-card" onclick="toggleAppliance(this)">
+                <div class="appliance-icon">❄️</div>
+                <div class="appliance-name">براد / ثلاجة</div>
+                <input type="checkbox" value="fridge" data-load="400">
+            </div>
+            <div class="appliance-card" onclick="toggleAppliance(this)">
+                <div class="appliance-icon">🌀</div>
+                <div class="appliance-name">غسالة</div>
+                <input type="checkbox" value="washer" data-load="800">
+            </div>
+            <div class="appliance-card" onclick="toggleAppliance(this)">
+                <div class="appliance-icon">🔥</div>
+                <div class="appliance-name">سخان مياه (كيزر)</div>
+                <input type="checkbox" value="heater" data-load="1500">
+            </div>
+        </div>
+
+        <div class="section-title">2. حدد الميزانية التقريبية المتاحة:</div>
+        <div class="input-group">
+            <label for="budget">الميزانية المرصودة للمشروع:</label>
+            <div class="input-wrapper">
+                <input type="number" id="budget" placeholder="أدخل المبلغ التقريبي هنا" min="100">
+                <span class="input-prefix">$</span>
+            </div>
+        </div>
+
+        <button class="btn-calculate" onclick="generateRecommendation()">احسب المنظومة المناسبة</button>
+
+        <div class="result-box" id="resultBox">
+            <div class="result-header">🎯 المنظومة المقترحة لك ذكياً</div>
+            <div id="resultDetails"></div>
+            
+            <div class="highlight-box">
+                <strong>💡 ميزة اقتصادية هامة:</strong> المنظومة مصممة لتركّز على <strong>توفير فاتورة الكهرباء</strong> كلياً، مع إمكانية استغلال الفائض الشمسي نهاراً في <strong>تسخين المياه مجاناً</strong> دون تحميل أي أعباء إضافية على البطاريات.
+            </div>
+
+            <a href="#" id="whatsappLink" class="btn-whatsapp" target="_blank">
+                💬 احصل على تسعير دقيق للمنظومة الآن
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        📍 العنوان: دمشق، أول جرمانا، خلف المول
+    </footer>
+</div>
+
+<script>
+    function toggleAppliance(card) {
+        card.classList.toggle('selected');
+        const checkbox = card.querySelector('input[type="checkbox"]');
+        checkbox.checked = !checkbox.checked;
+    }
+
+    function generateRecommendation() {
+        const budget = parseFloat(document.getElementById('budget').value);
+        const checkboxes = document.querySelectorAll('.appliances-grid input[type="checkbox"]');
+        const resultBox = document.getElementById('resultBox');
+        const resultDetails = document.getElementById('resultDetails');
+        const whatsappLink = document.getElementById('whatsappLink');
+
+        if (!budget || budget <= 0) {
+            alert('الرجاء إدخال ميزانية تقريبية صحيحة أولاً.');
+            return;
+        }
+
+        let totalLoad = 0;
+        let selectedApps = [];
+        checkboxes.forEach(box => {
+            if (box.checked) {
+                totalLoad += parseInt(box.dataset.load);
+                selectedApps.push(box.value);
+            }
+        });
+
+        let panels = "ألواح تكنولوجيا ثنائية الوجه (Bifacial) عالية الكفاءة لتوليد أقصى طاقة";
+        let battery = "بطارية ليثيوم (LiFePO4) متطورة بسعة 2.5 كيلو واط ساعي تضمن عمر تشغيلي طويل";
+        let inverter = "إنفرتر هجين ذكي متوافق مع حجم الأحمال لإدارة ذكية للطاقة";
+        let structure = "قواعد حديد متينة معالجة ضد العوامل الجوية (طقم من 3 قطع بدون كتابة)";
+
+        // تخصيص النص بناء على المدخلات والميزانية بشكل مرن
+        if (budget < 1200) {
+            inverter = "إنفرتر هجين اقتصادي ذكي بقدرة مناسبة للأحمال الأساسية";
+            battery = "بطارية ليثيوم متطورة بسعة 2.5 كيلو واط ساعي تضمن عمراً طويلاً";
+        } else {
+            inverter = "إنفرتر هجين متطور ذو كفاءة عالية يدعم إدارة الأحمال الثقيلة والفائض الشمسي";
+        }
+
+        // صياغة تفاصيل النتيجة للعرض
+        resultDetails.innerHTML = `
+            <div class="result-item"><span>نوع الألواح:</span> <strong>${panels}</strong></div>
+            <div class="result-item"><span>نظام التخزين:</span> <strong>${battery}</strong></div>
+            <div class="result-item"><span>الإنفرتر المستخدم:</span> <strong>${inverter}</strong></div>
+            <div class="result-item"><span>الهيكل والقواعد:</span> <strong>${structure}</strong></div>
+        `;
+
+        // تجهيز نص رسالة الواتساب التلقائية لتسهيل إغلاق البيع
+        let message = `مرحباً مركز آرام، قمت باستخدام حاسبة الأحمال الذكية وتحديد ميزانية تقريبية بقيمة (${budget}$)، وأرغب في الحصول على تفاصيل إضافية وتنسيق زيارة للمركز لحجز المنظومة المقترحة.`;
+        whatsappLink.href = `https://wa.me/9639XXXXXXXX?text=${encodeURIComponent(message)}`; // استبدل 9639XXXXXXXX برقم الواتساب الفعلي لاحقاً
+
+        resultBox.style.display = 'block';
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
